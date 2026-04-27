@@ -25,4 +25,4 @@ The MIMIC Chest X-ray (MIMIC-CXR) - https://physionet.org/content/mimic-cxr/2.1.
 
 ## Output
 ![img_2.png](docs_files/img_2.png)
-![img_3.png](docs_files/img_3.png)
+![img_3.png](docs_files/img_3.png)"# llm-mini-project" 
