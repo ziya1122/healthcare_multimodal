@@ -1,36 +1,45 @@
 import gradio as gr
 from PIL import Image
+import os
 from multimodal_rag_system import MultimodalRAGSystem
 
-# Initialize the MultimodalRAGSystem
+# Initialize the system
 system = MultimodalRAGSystem()
 
-
-# Define the Gradio function that will process the user input and image
+# Define chatbot function
 def chatbot_interface(user_query, user_image=None):
     if user_image is not None:
-        # Convert numpy array to a PIL Image and save it temporarily
+        # Convert numpy array to PIL Image
         user_image = Image.fromarray(user_image)
-        user_image_path = ("/Users/sarthak/Documents/Work/Personal_Projects/healthcare_multimodal_ai/data"
-                           "/user_input_image.jpg")
+
+        # ✅ FIXED PATH (dynamic + cross-platform)
+        base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data"))
+        os.makedirs(base_dir, exist_ok=True)
+
+        user_image_path = os.path.join(base_dir, "user_input_image.jpg")
+
+        # Save image
         user_image.save(user_image_path)
     else:
         user_image_path = None
 
-    # Get the response from the Multimodal AI system
+    # Process query
     response = system.process_query(user_query, query_image_path=user_image_path)
     return response
 
 
-# Create the Gradio interface with text input and image input
+# Gradio UI
 interface = gr.Interface(
     fn=chatbot_interface,
-    inputs=[gr.components.Textbox(lines=5, label="User Query"), gr.components.Image(label="Upload Medical Image")],
-    outputs=gr.components.Textbox(),
+    inputs=[
+        gr.Textbox(lines=5, label="User Query"),
+        gr.Image(label="Upload Medical Image")
+    ],
+    outputs=gr.Textbox(),
     title="Multimodal Medical Assistant",
     description="Ask medical-related questions and upload relevant medical images for analysis."
 )
 
-# Launch the Gradio interface
+# Run app
 if __name__ == "__main__":
     interface.launch()
